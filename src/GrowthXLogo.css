@@ -1,0 +1,153 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  margin: 200px;
+  animation: slideUp 0.6s ease-out 3s forwards;
+}
+
+@keyframes slideUp {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-15px);
+  }
+}
+
+/* FULL STAR - diagonal approach (0s → 2s) */
+.image_full_star {
+  position: relative;
+  z-index: 2;
+  transform-origin: center;
+  animation: diagonalGrowRotate 3s ease-out forwards;
+}
+
+/* HALF STAR (WING) */
+.image_half_star {
+  position: relative;
+  z-index: 1;
+}
+
+/* ========================================
+   HALF STAR OUTLINE (0s → 0.5s)
+   - Revealed from bottom-center like spotlight
+   ======================================== */
+.wing-outline {
+  clip-path: circle(0% at 50% 100%);
+  animation: revealOutline 1.5s ease-out forwards;
+}
+
+@keyframes revealOutline {
+  0% {
+    clip-path: circle(0% at 50% 100%);
+  }
+
+  100% {
+    clip-path: circle(150% at 50% 100%);
+  }
+}
+
+/* ========================================
+   HALF STAR FILL (0.5s → 1.3s)
+   - Fills from left to right
+   - Starts right after outline completes
+   ======================================== */
+.wing-fill {
+  clip-path: inset(0 100% 0 0);
+  animation: fillLeftToRight 4s ease-in-out forwards;
+}
+
+@keyframes fillLeftToRight {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ========================================
+   FULL STAR ANIMATION (0s → 2s)
+   - Fast diagonal approach with rotation
+   - Settles at final position
+   ======================================== */
+@keyframes diagonalGrowRotate {
+  0% {
+    transform: translate(-100px, -100px) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(0, 0) scale(1) rotate(360deg);
+  }
+}
+
+/* ========================================
+   ELEVATE TEXT (2s → 2.4s)
+   - Slides up from bottom while fading in
+   - Letter-spacing expands
+   ======================================== */
+.logo-text {
+  font-family: 'Arial', sans-serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  opacity: 0;
+  margin-top: 20px;
+  transform: translateY(30px);
+  animation: textReveal 0.6s ease-out 3s forwards;
+}
+
+@keyframes textReveal {
+  0% {
+    opacity: 0;
+    letter-spacing: 4px;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    letter-spacing: 16px;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   REPLAY BUTTON
+   ======================================== */
+.replay-button {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 28px;
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.replay-button:hover {
+  background: white;
+  color: black;
+}
+
+.replay-button:active {
+  transform: translateX(-50%) scale(0.95);
+}
